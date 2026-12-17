@@ -36,6 +36,7 @@ import { getGuestBag, saveGuestBag, clearGuestBag } from './store/bagStore'
 import { authFetch } from './utils/authFetch'
 import { img } from './utils/img'
 import { getTurnstileToken } from './utils/turnstile'
+import { loadRazorpay } from './utils/razorpay'
 
 // Orders handler (DynamoDB-backed) — all bag APIs go here
 const ORDERS_API_BASE = ORDERS_URL
@@ -237,6 +238,8 @@ function PinBar() {
     setOpenAddress(false)
     setShouldRefetch((c) => c + 1) // only increments on close, not open
   }
+  // Warm Razorpay while the shopper reviews the bag, so Pay doesn't wait on it.
+  useEffect(() => { loadRazorpay().catch(() => {}) }, [])
   useEffect(() => {
     const fetchDefaultAddress = async () => {
       if (!isLoggedIn || !customerId) return
@@ -1121,6 +1124,7 @@ function PricePanel({ onNeedAuth, triggerPay, onTriggerConsumed, authReady }) {
         return
       }
 
+      await loadRazorpay().catch(() => {})
       if (!window.Razorpay) {
         alert('Payment system unavailable')
         setPaymentLoading(false)
