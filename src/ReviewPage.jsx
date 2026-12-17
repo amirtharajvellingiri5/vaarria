@@ -117,7 +117,7 @@ export default function ReviewPage() {
             <ArrowLeft size={18} />
           </button>
           <img
-            src="/vlogo.png"
+            src="/vlogo.webp"
             alt="Vaarria"
             onClick={() => navigate('/products')}
             style={{ height: 40, objectFit: 'contain', cursor: 'pointer' }}

@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import axios from 'axios'
 import { CLOSED_ORDER_STATUSES, NO_COD_DUE_STATUSES } from './constants/orderStatus'
-const logo = '/vlogo.png'
+const logo = '/vlogo.webp'
 import './constants/global.css'
 
 // ─── Brand ────────────────────────────────────────────────────────────────────
@@ -150,7 +150,7 @@ const generateInvoice = (order) => {
 </head>
 <body>
   <div style="text-align:center;margin-bottom:12px;">
-    <img src="${window.location.origin}/vlogo.png" alt="Vaarria" style="height:60px;object-fit:contain;"/>
+    <img src="${window.location.origin}/vlogo.webp" alt="Vaarria" style="height:60px;object-fit:contain;"/>
   </div>
   <p class="muted">www.vaarria.com</p>
 

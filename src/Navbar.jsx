@@ -8,7 +8,7 @@ import { ADMIN_CATEGORIES as CATEGORIES } from './utils/categories'
 import { ORDERS_URL } from './config'
 import { authFetch } from './utils/authFetch'
 
-const logo = '/vlogo.png'
+const logo = '/vlogo.webp'
 
 // Keep in sync with the page content rail (max-w-screen-2xl + lg:px-8)
 // so the logo and content left edges align
