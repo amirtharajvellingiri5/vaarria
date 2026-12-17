@@ -362,6 +362,13 @@ async function fetchProduct(productId) {
   }
 }
 
+// FeaturedBanner and the related slider both need page 1; share one request per page view.
+let pageOne
+const fetchPageOne = () =>
+  (pageOne ??= fetch('/api/products/products?page=1') // KV edge, not the catalog Lambda
+    .then(r => r.json())
+    .finally(() => setTimeout(() => { pageOne = null }, 0))) // ponytail: shared only while in flight, so it never serves stale data
+
 async function fetchRatings(productId) {
   const response = await fetch(
     `${ORDERS_URL}/products/${productId}/ratings`,
@@ -1072,8 +1079,7 @@ function FeaturedBanner({ productId }) {
   const [fading, setFading] = useState(false)
 
   useEffect(() => {
-    fetch('/api/products/products?page=1') // KV edge, not the catalog Lambda
-      .then(r => r.json())
+    fetchPageOne()
       .then(data => {
         const list = data.listings ?? data.products ?? data.data ?? data ?? []
         const items = (Array.isArray(list) ? list : [])
@@ -1218,16 +1224,23 @@ export default function ProductDetail() {
   useEffect(() => {
     setLoading(true)
     setNotFound(false)
-    Promise.all([fetchProduct(productId), fetchRatings(productId).catch(() => null)])
-      .then(([prod, ratings]) => {
+    setRatingsData(null)
+    // Render as soon as the product arrives; ratings sit far down the page and
+    // the orders Lambda can take seconds on a cold start.
+    fetchProduct(productId)
+      .then((prod) => {
         setProduct(prod)
-        setRatingsData(ratings)
         setLoading(false)
       })
       .catch(() => {
         setNotFound(true)
         setLoading(false)
       })
+    let live = true // a slow ratings reply must not land on the next product
+    fetchRatings(productId)
+      .then((r) => { if (live) setRatingsData(r) })
+      .catch(() => {})
+    return () => { live = false }
   }, [productId])
 
 
@@ -1273,8 +1286,7 @@ export default function ProductDetail() {
 
     // Related products slider — no category filter until listing DB has category_id populated
     {
-      fetch('/api/products/products?page=1') // KV edge, not the catalog Lambda
-        .then(r => r.json())
+      fetchPageOne()
         .then(data => {
           const items = (data.listings ?? data.products ?? data.data ?? data ?? [])
             .filter(p => String(p.id ?? p.product_id) !== String(productId))
@@ -1677,7 +1689,6 @@ export default function ProductDetail() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         .pdp-page { min-height: 100vh; background: #fff; font-family: 'DM Sans', sans-serif; color: #1f2937; }
         .pdp-breadcrumb { padding: 11px 2%; font-size: 12px; color: #9ca3af; display: flex; gap: 6px; align-items: center; border-bottom: 1px solid #fff; background: #fff; }
