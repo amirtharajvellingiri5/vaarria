@@ -33,12 +33,13 @@
       // ponytail: kick the listings request off during HTML parse instead of
       // from a useEffect after the JS graph resolves; Home awaits this promise.
       // KV worker (edge-cached ~50ms) instead of the catalog Lambda (~760ms cold).
-      window.__listings = fetch('/api/products/products?page=1')
+      // Only on Home: other routes never read it, so it just stole bandwidth there.
+      if (location.pathname === '/') window.__listings = fetch('/api/products/products?page=1')
         .then(function (r) { return r.json() })
         .then(function (d) {
           // Preload the SAME resized URLs cardImg() renders (src/utils/img.js),
           // not the ~275KB originals. Keep in sync with cardImg.
-          var T = 'https://cdn.vaarria.com/cdn-cgi/image/width=W,fit=scale-down,format=auto,quality=80,onerror=redirect/app/images/'
+          var T = 'https://cdn.vaarria.com/cdn-cgi/image/width=W,fit=scale-down,format=auto,quality=70,onerror=redirect/app/images/'
           ;(d.data || []).slice(0, 4).forEach(function (p) {
             if (!p.main_image) return
             var u = function (w) { return T.replace('W', w) + p.main_image }

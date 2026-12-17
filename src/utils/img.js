@@ -10,7 +10,7 @@ export function img(src, width) {
   else if (/^(https?:|data:|blob:)/.test(src)) return src // other hosts / local previews: leave alone
   else path = src.startsWith('/') ? src : `/app/images/${src}`
   path = path.replace(/^\/cdn-cgi\/image\/[^/]+/, '') // strip an earlier transform
-  return `${CDN}/cdn-cgi/image/width=${width},fit=scale-down,format=auto,quality=80,onerror=redirect${path}`
+  return `${CDN}/cdn-cgi/image/width=${width},fit=scale-down,format=auto,quality=70,onerror=redirect${path}`
 }
 
 export const srcSet = (src, widths) => widths.map((w) => `${img(src, w)} ${w}w`).join(', ')
