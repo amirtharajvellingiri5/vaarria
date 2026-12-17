@@ -25,7 +25,7 @@ import {
   Edit3,
 } from 'lucide-react'
 
-const logo = '/vlogo.png'
+const logo = '/vlogo.webp'
 import './constants/global.css'
 
 import CouponModal from './modals/CouponModal'

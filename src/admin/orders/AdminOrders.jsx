@@ -397,7 +397,7 @@ const printInvoice = (order, courier = false) => {
 <body>
   <div class="top">
     <div>
-      <img src="${window.location.origin}/vlogo.png" alt="Vaarria" style="height:40px;object-fit:contain;display:block;margin-bottom:6px;"/>
+      <img src="${window.location.origin}/vlogo.webp" alt="Vaarria" style="height:40px;object-fit:contain;display:block;margin-bottom:6px;"/>
       <p class="muted">www.vaarria.com · Women's Ethnic Wear</p>
     </div>
     <div style="text-align:right">

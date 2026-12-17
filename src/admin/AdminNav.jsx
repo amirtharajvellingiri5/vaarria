@@ -215,7 +215,7 @@ export default function AdminNav({ children }) {
       <div className='max-w-7xl mx-auto px-6 h-16 flex items-center gap-6'>
         {/* Brand */}
         <a href='/admin' className='flex items-center gap-1.5 flex-shrink-0 no-underline'>
-          <img src='/vlogo.png' alt='VAARRIA' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+          <img src='/vlogo.webp' alt='VAARRIA' style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
           <span className='text-[10px] uppercase tracking-widest text-stone-500 font-semibold'>
             Admin
           </span>

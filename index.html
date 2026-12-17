@@ -18,8 +18,15 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"></noscript>
 
     <!-- hero is a CSS background set in JSX, so the browser only discovered it
-         after React rendered. Preload starts it during HTML parse instead. -->
-    <link rel="preload" as="image" href="/hero-banner.webp" fetchpriority="high">
+         after React rendered. Preload starts it during HTML parse instead —
+         only on Home; on other routes it stole bandwidth from product images. -->
+    <script>
+      if (location.pathname === '/') {
+        var h = document.createElement('link')
+        h.rel = 'preload'; h.as = 'image'; h.href = '/hero-banner.webp'; h.fetchPriority = 'high'
+        document.head.appendChild(h)
+      }
+    </script>
     <link rel="preconnect" href="https://cdn.vaarria.com">
 
     <script>

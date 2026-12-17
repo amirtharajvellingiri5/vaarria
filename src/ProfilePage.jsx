@@ -338,7 +338,7 @@ export default function ProfilePage() {
           >
             <ArrowLeft size={16} />
           </button>
-          <img src="/vlogo.png" alt="Vaarria" onClick={() => navigate('/')} style={{ height: 38, objectFit: 'contain', cursor: 'pointer' }} />
+          <img src="/vlogo.webp" alt="Vaarria" onClick={() => navigate('/')} style={{ height: 38, objectFit: 'contain', cursor: 'pointer' }} />
           <div style={{ marginLeft: 'auto' }}>
             <span style={{ fontSize: 11, color: `${GOLD}cc`, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>My Profile</span>
           </div>
