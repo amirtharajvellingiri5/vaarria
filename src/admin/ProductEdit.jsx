@@ -177,7 +177,8 @@ const LIGHT_HEXES = ['#ffffff', '#f5f0e8', '#fdd835', '#ffc107', '#a5d6a7', '#bb
 
 // ponytail: value stays a comma-joined string so shared ss*Color state keeps working
 const ColorPlate = ({ label, value, onChange, required }) => {
-  const selectedColors = value ? value.split(',').map((s) => s.trim()).filter(Boolean) : []
+  // older imports store colours as a list instead of a comma string
+  const selectedColors = (Array.isArray(value) ? value : (value || '').split(',')).map((s) => String(s).trim()).filter(Boolean)
 
   const toggle = (o) => {
     const next = selectedColors.includes(o) ? selectedColors.filter((c) => c !== o) : [...selectedColors, o]
